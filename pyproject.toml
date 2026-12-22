@@ -72,9 +72,9 @@ Documentation = "https://snakemake.readthedocs.io"
 Source = "https://github.com/snakemake/snakemake"
 
 [project.optional-dependencies]
-pep = ["eido", "peppy"]
+pep = ["peppy>=0.50.0"]
 reports = ["pygments"]
-all = ["eido", "peppy", "pygments"]
+all = ["peppy>=0.50.0", "pygments"]
 
 [project.scripts]
 snakemake = "snakemake.cli:main"

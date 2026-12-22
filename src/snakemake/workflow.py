@@ -1813,9 +1813,15 @@ class Workflow(WorkflowExecutorInterface):
 
     def pepschema(self, schema):
         try:
-            import eido
+            # eido is part of peppy since peppy 0.50
+            from peppy import eido
         except ImportError:
-            raise WorkflowError("For PEP schema support, please install eido.")
+            try:
+                import eido
+            except ImportError:
+                raise WorkflowError(
+                    "For PEP schema support, please install peppy>=0.50."
+                )
 
         schema = str(schema)
 
